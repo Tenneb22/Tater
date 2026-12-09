@@ -8,7 +8,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -22,7 +22,7 @@ public class ModBlocks {
                     .mapColor(MapColor.COLOR_PINK)
                     .instabreak()
                     .noOcclusion()
-                    .sound(SoundType.CROP)
+                    .sound(BlockSoundSets.CROP)
     );
 
     private static Block registerWithItem(BlockItemId id, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {

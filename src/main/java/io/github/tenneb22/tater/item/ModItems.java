@@ -1,12 +1,12 @@
 package io.github.tenneb22.tater.item;
 
-import io.github.tenneb22.tater.TaterMod;
 import io.github.tenneb22.tater.block.ModBlocks;
 import io.github.tenneb22.tater.entity.ModEntityTypes;
 import io.github.tenneb22.tater.id.ModBlockItemIds;
 import io.github.tenneb22.tater.id.ModItemIds;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.ResourceKey;
@@ -24,7 +24,9 @@ public class ModItems {
     public static final Item TATER_SPAWN_EGG = register(
             ModItemIds.TATER_SPAWN_EGG,
             SpawnEggItem::new,
-            new Item.Properties().spawnEgg(ModEntityTypes.TATER)
+            new Item.Properties().
+                    spawns(ModEntityTypes.TATER)
+                    .dispensed(DispenseBehaviorIds.SPAWN_EGG)
     );
 
     public static final Item TINY_POTATO = register(
